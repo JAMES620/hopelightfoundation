@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HopeLight Foundation Malawi - Empowering Women and Children</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --royal-blue: #1E3A8A;
+            --golden-yellow: #FBBF24;
+            --soft-beige: #F5F5DC;
+            --forest-green: #14532D;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .scripture {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--forest-green);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            z-index: 1;
+        }
+        
+        .program-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .stagger-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 15px); }
+            100% { transform: translate(0, -0px); }
+        }
+        
+        .impact-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'royal-blue': '#1E3A8A',
+                        'golden-yellow': '#FBBF24',
+                        'soft-beige': '#F5F5DC',
+                        'forest-green': '#14532D',
+                    },
+                    fontFamily: {
+                        'heading': ['Montserrat', 'sans-serif'],
+                        'body': ['Open Sans', 'sans-serif'],
+                        'scripture': ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-royal-blue rounded-full flex items-center justify-center">
+                    <i class="fas fa-hands-helping text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-heading font-bold text-xl text-royal-blue">HopeLight Foundation</h1>
+                    <p class="text-xs text-forest-green">Malawi</p>
+                </div>
+            </a>
+        </div>
+
+        <nav class="hidden md:flex space-x-6">
+            <a href="index.html" class="nav-link text-royal-blue font-medium">Home</a>
+            <a href="about.html" class="nav-link text-royal-blue font-medium">About Us</a>
+            <a href="programs.html" class="nav-link text-royal-blue font-medium">Our Programs</a>
+            <a href="get-involved.html" class="nav-link text-royal-blue font-medium">Get Involved</a>
+            <a href="stories.html" class="nav-link text-royal-blue font-medium">Stories of Hope</a>
+            <a href="events.html" class="nav-link text-royal-blue font-medium">Events</a>
+            <a href="contact.html" class="nav-link text-royal-blue font-medium">Contact</a>
+            <a href="faith-corner.html" class="nav-link text-royal-blue font-medium">Faith Corner</a>
+        </nav>
+
+        <div class="md:hidden">
+            <button id="mobile-menu-button" class="text-royal-blue">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-4 shadow-lg">
+        <a href="index.html" class="block py-2 text-royal-blue">Home</a>
+        <a href="about.html" class="block py-2 text-royal-blue">About Us</a>
+        <a href="programs.html" class="block py-2 text-royal-blue">Our Programs</a>
+        <a href="get-involved.html" class="block py-2 text-royal-blue">Get Involved</a>
+        <a href="stories.html" class="block py-2 text-royal-blue">Stories of Hope</a>
+        <a href="events.html" class="block py-2 text-royal-blue">Events</a>
+        <a href="contact.html" class="block py-2 text-royal-blue">Contact</a>
+        <a href="faith-corner.html" class="block py-2 text-royal-blue">Faith Corner</a>
+    </div>
+</header>
+<!-- Hero Section -->
+<section class="hero-section bg-gradient-to-r from-royal-blue/30 to-forest-green/30">
+    <div class="hero-bg parallax" style="background-image: url('images/hero_background.jpg'); background-size: cover; background-repeat: no-repeat; background-position: center; background-attachment: fixed;"></div>
+    <div class="hero-content text-white">
+        <div class="max-w-2xl">
+            <h1 class="font-heading font-bold text-4xl md:text-5xl mb-4 animate-fade-in-up" style="animation-delay: 0.2s;">Empowering Women and Children Through Faith</h1>
+            <p class="text-xl mb-6 animate-fade-in-up" style="animation-delay: 0.4s;">Bringing hope and transformation to communities in Malawi through Christian values, education, and community support.</p>
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="donate.html" class="bg-royal-blue text-white font-bold px-6 py-3 rounded-lg text-center hover:bg-blue-800 transition duration-300 animate-fade-in-up" style="animation-delay: 0.6s;">Donate Now</a>
+                <a href="get-involved.html" class="bg-forest-green text-white font-bold px-6 py-3 rounded-lg text-center hover:bg-green-800 transition duration-300 animate-fade-in-up" style="animation-delay: 0.8s;">Volunteer</a>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        .hero-section {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+        
+        /* Animation styles */
+        .animate-fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Parallax effect */
+        .parallax {
+            transform: translateZ(0);
+            will-change: transform;
+        }
+    </style>
+</section>
+
+  <!-- Latest Campaigns -->
+<section class="py-16 bg-soft-beige">
+    <div class="container mx-auto px-4">
+        <h2 class="font-heading font-bold text-3xl text-royal-blue text-center mb-4 fade-in">Latest Campaigns</h2>
+        <p class="text-center text-gray-700 max-w-2xl mx-auto mb-12 fade-in">Join our current initiatives to make a difference in the lives of women and children in Malawi.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-lg shadow-md overflow-hidden program-card stagger-item">
+                <div class="h-48 bg-gradient-to-r from-royal-blue to-forest-green flex items-center justify-center">
+                    <i class="fas fa-graduation-cap text-white text-6xl floating"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-heading font-bold text-xl text-forest-green mb-3">Back to School Initiative</h3>
+                    <p class="text-gray-700 mb-4">Providing school supplies, uniforms, and fees for 500 children in rural Malawi to ensure they can continue their education.</p>
+                    <p class="text-gray-600 text-sm mb-4">65% of MKW 45,000,000 goal raised</p>
+                    <a href="donate.html" class="text-royal-blue font-medium hover:underline">Support This Campaign →</a>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md overflow-hidden program-card stagger-item">
+                <div class="h-48 bg-gradient-to-r from-forest-green to-golden-yellow flex items-center justify-center">
+                    <i class="fas fa-female text-white text-6xl floating"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-heading font-bold text-xl text-forest-green mb-3">Women's Entrepreneurship Program</h3>
+                    <p class="text-gray-700 mb-4">Training and seed funding for 100 women to start small businesses and achieve financial independence for their families.</p>
+                    <p class="text-gray-600 text-sm mb-4">40% of MKW 90,000,000 goal raised</p>
+                    <a href="donate.html" class="text-royal-blue font-medium hover:underline">Support This Campaign →</a>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md overflow-hidden program-card stagger-item">
+                <div class="h-48 bg-gradient-to-r from-golden-yellow to-royal-blue flex items-center justify-center">
+                    <i class="fas fa-heartbeat text-white text-6xl floating"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-heading font-bold text-xl text-forest-green mb-3">Community Health Outreach</h3>
+                    <p class="text-gray-700 mb-4">Mobile clinics and health education programs serving 10 remote villages with limited access to healthcare services.</p>
+                    <p class="text-gray-600 text-sm mb-4">80% of MKW 54,000,000 goal raised</p>
+                    <a href="donate.html" class="text-royal-blue font-medium hover:underline">Support This Campaign →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+  <!-- Impact Stats -->
+<section class="py-16 parallax" style="background-image: url(''); background-size: cover; background-repeat: no-repeat; background-position: center; position: relative;">
+    <!-- Dark overlay -->
+    <div class="absolute inset-0 bg-black/50"></div>
+    
+    <div class="container mx-auto px-4 text-center text-white relative z-10">
+        <h2 class="font-heading font-bold text-3xl mb-12 fade-in">Our Impact in Malawi</h2>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="impact-card p-6 rounded-lg stagger-item bg-royal-blue/90">
+                <p class="font-heading font-bold text-4xl mb-2">5,000+</p>
+                <p class="text-lg">Lives Impacted</p>
+            </div>
+            <div class="impact-card p-6 rounded-lg stagger-item bg-forest-green/90">
+                <p class="font-heading font-bold text-4xl mb-2">15</p>
+                <p class="text-lg">Communities Served</p>
+            </div>
+            <div class="impact-card p-6 rounded-lg stagger-item bg-golden-yellow/90">
+                <p class="font-heading font-bold text-4xl mb-2">500+</p>
+                <p class="text-lg">Children Educated</p>
+            </div>
+            <div class="impact-card p-6 rounded-lg stagger-item bg-royal-blue/90">
+                <p class="font-heading font-bold text-4xl mb-2">300+</p>
+                <p class="text-lg">Women Empowered</p>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Featured Programs -->
+    <section class="py-16 bg-soft-beige">
+        <div class="container mx-auto px-4">
+            <h2 class="font-heading font-bold text-3xl text-royal-blue text-center mb-4 fade-in">Our Featured Programs</h2>
+            <p class="text-center text-gray-700 max-w-2xl mx-auto mb-12 fade-in">Discover how we're making a difference through our comprehensive programs.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md stagger-item">
+                    <div class="flex items-start mb-4">
+                        <div class="w-12 h-12 bg-royal-blue rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-child text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl text-forest-green">Child Education</h3>
+                            <p class="text-gray-700">Providing quality education and support for vulnerable children</p>
+                        </div>
+                    </div>
+                    <a href="programs.html" class="text-royal-blue font-medium hover:underline">Learn More →</a>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md stagger-item">
+                    <div class="flex items-start mb-4">
+                        <div class="w-12 h-12 bg-forest-green rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-female text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl text-forest-green">Women Empowerment</h3>
+                            <p class="text-gray-700">Skills training and economic opportunities for women</p>
+                        </div>
+                    </div>
+                    <a href="programs.html" class="text-royal-blue font-medium hover:underline">Learn More →</a>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md stagger-item">
+                    <div class="flex items-start mb-4">
+                        <div class="w-12 h-12 bg-golden-yellow rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-heartbeat text-royal-blue text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl text-forest-green">Healthcare Access</h3>
+                            <p class="text-gray-700">Mobile clinics and health education in remote communities</p>
+                        </div>
+                    </div>
+                    <a href="programs.html" class="text-royal-blue font-medium hover:underline">Learn More →</a>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md stagger-item">
+                    <div class="flex items-start mb-4">
+                        <div class="w-12 h-12 bg-royal-blue rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-hands-helping text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl text-forest-green">Community Development</h3>
+                            <p class="text-gray-700">Sustainable projects that transform entire communities</p>
+                        </div>
+                    </div>
+                    <a href="programs.html" class="text-royal-blue font-medium hover:underline">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Success Stories -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="font-heading font-bold text-3xl text-royal-blue text-center mb-4 fade-in">Recent Success Stories</h2>
+            <p class="text-center text-gray-700 max-w-2xl mx-auto mb-12 fade-in">Read inspiring stories of transformation from our communities.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-soft-beige p-6 rounded-lg stagger-item">
+                    <div class="w-16 h-16 bg-forest-green rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-user-graduate text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-forest-green mb-3">David's Journey</h3>
+                    <p class="text-gray-700 mb-4">From struggling student to university scholar - how education changed one boy's life.</p>
+                    <a href="stories.html" class="text-royal-blue font-medium hover:underline">Read Story →</a>
+                </div>
+                
+                <div class="bg-soft-beige p-6 rounded-lg stagger-item">
+                    <div class="w-16 h-16 bg-royal-blue rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-store text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-forest-green mb-3">Grace's Business</h3>
+                    <p class="text-gray-700 mb-4">How a small loan helped a widow start a business and support her family.</p>
+                    <a href="stories.html" class="text-royal-blue font-medium hover:underline">Read Story →</a>
+                </div>
+                
+                <div class="bg-soft-beige p-6 rounded-lg stagger-item">
+                    <div class="w-16 h-16 bg-golden-yellow rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-heart text-royal-blue text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-forest-green mb-3">Health Transformation</h3>
+                    <p class="text-gray-700 mb-4">A community's health improved through our mobile clinic program.</p>
+                    <a href="stories.html" class="text-royal-blue font-medium hover:underline">Read Story →</a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <a href="stories.html" class="bg-forest-green text-white font-bold px-6 py-3 rounded-lg hover:bg-green-800 transition duration-300">View All Stories</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Urgent Needs -->
+    <section class="py-16 bg-royal-blue text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="font-heading font-bold text-3xl text-center mb-4 fade-in">Urgent Needs</h2>
+            <p class="text-center text-xl mb-8 max-w-2xl mx-auto fade-in">Your immediate support can help address these critical needs in our communities.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white/20 p-6 rounded-lg backdrop-blur-sm stagger-item">
+                    <div class="flex items-start mb-4">
+                        <div class="w-12 h-12 bg-golden-yellow rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-utensils text-royal-blue text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl mb-2">Food Security</h3>
+                            <p class="text-blue-100">Providing emergency food supplies to 200 families affected by drought</p>
+                        </div>
+                    </div>
+                    <a href="donate.html" class="text-golden-yellow font-medium hover:underline">Help Provide Food →</a>
+                </div>
+                
+                <div class="bg-white/20 p-6 rounded-lg backdrop-blur-sm stagger-item">
+                    <div class="flex items-start mb-4">
+                        <div class="w-12 h-12 bg-forest-green rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-book-medical text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl mb-2">Medical Supplies</h3>
+                            <p class="text-blue-100">Essential medicines and equipment for our mobile health clinics</p>
+                        </div>
+                    </div>
+                    <a href="donate.html" class="text-golden-yellow font-medium hover:underline">Support Healthcare →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-soft-beige">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="font-heading font-bold text-3xl text-royal-blue mb-4 fade-in">Stay Connected</h2>
+            <p class="text-xl text-gray-700 mb-8 max-w-2xl mx-auto fade-in">Subscribe to our newsletter to receive updates on our work and inspiring stories from Malawi.</p>
+            
+            <div class="max-w-md mx-auto stagger-item">
+                <form class="flex">
+                    <input type="email" placeholder="Your email address" class="flex-1 px-4 py-3 rounded-l-lg text-gray-800 border border-gray-300">
+                    <button type="submit" class="bg-golden-yellow text-royal-blue font-bold px-6 py-3 rounded-r-lg hover:bg-yellow-500 transition duration-300">Subscribe</button>
+                </form>
+                <p class="text-sm mt-4 text-gray-600">We respect your privacy and will never share your information.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer --> <!-- Footer -->
+    <footer class="bg-royal-blue text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                            <i class="fas fa-hands-helping text-royal-blue"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl">HopeLight Foundation</h3>
+                            <p class="text-xs text-golden-yellow">Malawi</p>
+                        </div>
+                    </div>
+                    <p class="text-sm">Bringing hope and light to communities across Malawi through faith in action.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-golden-yellow transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-golden-yellow transition">About Us</a></li>
+                        <li><a href="programs.html" class="hover:text-golden-yellow transition">Our Programs</a></li>
+                        <li><a href="get-involved.html" class="hover:text-golden-yellow transition">Get Involved</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Connect</h4>
+                    <ul class="space-y-2">
+                        <li><a href="stories.html" class="hover:text-golden-yellow transition">Stories of Hope</a></li>
+                        <li><a href="events.html" class="hover:text-golden-yellow transition">Events</a></li>
+                        <li><a href="faith-corner.html" class="hover:text-golden-yellow transition">Faith Corner</a></li>
+                        <li><a href="contact.html" class="hover:text-golden-yellow transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact Info</h4>
+                    <div class="space-y-2">
+                        <p class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-golden-yellow"></i>
+                            Lilongwe, Malawi
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-phone mr-2 text-golden-yellow"></i>
+                            +265 123 4567
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-golden-yellow"></i>
+                            info@hopelightmw.org
+                        </p>
+                    </div>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-royal-blue hover:bg-golden-yellow transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-royal-blue hover:bg-golden-yellow transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-royal-blue hover:bg-golden-yellow transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-400 mt-8 pt-8 text-sm text-center">
+                <p>&copy; <span id="current-year">2025</span> HopeLight Foundation Malawi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Animation observer
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all fade-in and stagger items
+            document.querySelectorAll('.fade-in, .stagger-item').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Check initial elements in view
+            const checkInitialElements = () => {
+                document.querySelectorAll('.fade-in, .stagger-item').forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 100) {
+                        el.classList.add('visible');
+                    }
+                });
+            };
+
+            // Run after a short delay to ensure DOM is ready
+            setTimeout(checkInitialElements, 100);
+        });
+
+        // Add active class to current page in navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faith Corner - HopeLight Foundation Malawi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --royal-blue: #1E3A8A;
+            --golden-yellow: #FBBF24;
+            --soft-beige: #F5F5DC;
+            --forest-green: #14532D;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .scripture {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--forest-green);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: url('images/faith-hero.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            z-index: 1;
+        }
+        
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .stagger-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .devotional-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .devotional-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .verse-highlight {
+            background: linear-gradient(135deg, var(--royal-blue), var(--forest-green));
+            color: white;
+        }
+        
+        .prayer-box {
+            background: linear-gradient(135deg, var(--soft-beige), #f0f0e0);
+            border-left: 4px solid var(--forest-green);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .share-options .share-options {
+    display: none;
+    position: absolute;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    padding: 1rem;
+    z-index: 1000; /* Increased z-index */
+    min-width: 180px;
+    top: 100%;
+    left: 0;
+    margin-top: 5px;
+    border: 1px solid #e5e5e5;
+}
+
+.share-options.show {
+    display: block;
+}
+
+.share-option {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 4px;
+    margin-bottom: 0.25rem;
+}
+
+.share-option:last-child {
+    margin-bottom: 0;
+}
+
+.share-option:hover {
+    background-color: #f8f9fa;
+    color: var(--royal-blue);
+}
+        
+        .verse-container {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'royal-blue': '#1E3A8A',
+                        'golden-yellow': '#FBBF24',
+                        'soft-beige': '#F5F5DC',
+                        'forest-green': '#14532D',
+                    },
+                    fontFamily: {
+                        'heading': ['Montserrat', 'sans-serif'],
+                        'body': ['Open Sans', 'sans-serif'],
+                        'scripture': ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-royal-blue rounded-full flex items-center justify-center">
+                        <i class="fas fa-hands-helping text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-heading font-bold text-xl text-royal-blue">HopeLight Foundation</h1>
+                        <p class="text-xs text-forest-green">Malawi</p>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="hidden md:flex space-x-6">
+                <a href="index.html" class="nav-link text-royal-blue font-medium">Home</a>
+                <a href="about.html" class="nav-link text-royal-blue font-medium">About Us</a>
+                <a href="programs.html" class="nav-link text-royal-blue font-medium">Our Programs</a>
+                <a href="get-involved.html" class="nav-link text-royal-blue font-medium">Get Involved</a>
+                <a href="stories.html" class="nav-link text-royal-blue font-medium">Stories of Hope</a>
+                <a href="events.html" class="nav-link text-royal-blue font-medium">Events</a>
+                <a href="contact.html" class="nav-link text-royal-blue font-medium">Contact</a>
+                <a href="faith-corner.html" class="nav-link text-forest-green font-medium active">Faith Corner</a>
+            </nav>
+
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-royal-blue">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-4 shadow-lg">
+            <a href="index.html" class="block py-2 text-royal-blue">Home</a>
+            <a href="about.html" class="block py-2 text-royal-blue">About Us</a>
+            <a href="programs.html" class="block py-2 text-royal-blue">Our Programs</a>
+            <a href="get-involved.html" class="block py-2 text-royal-blue">Get Involved</a>
+            <a href="stories.html" class="block py-2 text-royal-blue">Stories of Hope</a>
+            <a href="events.html" class="block py-2 text-royal-blue">Events</a>
+            <a href="contact.html" class="block py-2 text-royal-blue">Contact</a>
+            <a href="faith-corner.html" class="block py-2 text-forest-green font-medium">Faith Corner</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="hero-content w-full">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 stagger-item">Faith Corner</h1>
+                <p class="text-xl text-white mb-8 stagger-item">Finding hope, strength, and inspiration through faith</p>
+                <div class="bg-black bg-opacity-70 p-6 rounded-lg shadow-lg stagger-item verse-container">
+                    <p class="scripture text-2xl text-white italic mb-4" id="hero-verse">"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you, plans to give you hope and a future."</p>
+                    <p class="text-white text-opacity-90" id="hero-verse-ref">- Jeremiah 29:11</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <!-- Daily Devotional -->
+<section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-forest-green mb-4">Daily Devotional</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Start your day with spiritual nourishment and reflection</p>
+        </div>
+
+        <div class="max-w-4xl mx-auto bg-soft-beige rounded-xl overflow-hidden shadow-lg relative"> <!-- Added relative here -->
+            <div class="md:flex">
+                <div class="md:w-1/3 bg-forest-green text-white p-8 flex flex-col justify-center">
+                    <p class="text-lg mb-2">Today's Reading</p>
+                    <h3 class="text-2xl font-bold mb-4" id="devotional-title">Hope in Hard Times</h3>
+                    <p class="mb-4" id="devotional-passage">Psalm 46:1-3</p>
+                    <div class="flex items-center mt-4">
+                        <div class="w-10 h-10 bg-golden-yellow rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-calendar-day text-forest-green"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm" id="devotional-date">October 14, 2025</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-2/3 p-8">
+                    <p class="text-gray-700 mb-6" id="devotional-verse">"God is our refuge and strength, an ever-present help in trouble. Therefore we will not fear, though the earth give way and the mountains fall into the heart of the sea, though its waters roar and foam and the mountains quake with their surging."</p>
+                    
+                    <div class="bg-white p-4 rounded-lg mb-6">
+                        <h4 class="font-bold text-forest-green mb-2">Reflection</h4>
+                        <p class="text-gray-700" id="devotional-reflection">In times of uncertainty and challenge, we can find comfort knowing that God is our constant source of strength. No matter what difficulties we face - whether personal struggles or community challenges - we are reminded that we don't face them alone.</p>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div class="relative">
+                            <button id="share-button" class="bg-royal-blue text-white px-4 py-2 rounded-lg flex items-center relative z-10">
+                                <i class="fas fa-share-alt mr-2"></i> Share
+                            </button>
+                            <div id="share-options" class="share-options">
+                                <div class="share-option" onclick="shareOnWhatsApp()">
+                                    <i class="fab fa-whatsapp mr-3 text-green-500"></i> WhatsApp
+                                </div>
+                                <div class="share-option" onclick="shareOnFacebook()">
+                                    <i class="fab fa-facebook mr-3 text-blue-600"></i> Facebook
+                                </div>
+                                <div class="share-option" onclick="copyToClipboard()">
+                                    <i class="fas fa-copy mr-3 text-gray-600"></i> Copy
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Weekly Prayer Focus -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-forest-green mb-4">Weekly Prayer Focus</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Join us in lifting up these specific needs in prayer</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="p-6 prayer-box rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-forest-green rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-hands text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-forest-green">Our Community</h3>
+                    </div>
+                    <p class="text-gray-700">Pray for the families in our programs, that they may find strength, provision, and hope during challenging times.</p>
+                </div>
+
+                <div class="p-6 prayer-box rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-royal-blue rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-heart text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-royal-blue">Our Volunteers</h3>
+                    </div>
+                    <p class="text-gray-700">Pray for energy, wisdom, and compassion for all those who serve with HopeLight Foundation.</p>
+                </div>
+
+                <div class="p-6 prayer-box rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-golden-yellow rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-seedling text-forest-green"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-forest-green">New Initiatives</h3>
+                    </div>
+                    <p class="text-gray-700">Pray for guidance as we develop new programs to better serve the children and families of Malawi.</p>
+                </div>
+            </div>
+
+            <div class="max-w-2xl mx-auto mt-12 text-center">
+                <p class="text-gray-600 mb-4">Have a specific prayer request?</p>
+                <button id="prayer-request-btn" class="bg-forest-green text-white px-6 py-3 rounded-lg font-medium">
+                    Share Your Prayer Request
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bible Verses for Strength -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-forest-green mb-4">Bible Verses for Strength</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Scriptural encouragement for different life situations</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="verse-highlight p-6 rounded-xl text-white">
+                        <h3 class="text-xl font-bold mb-2">When Feeling Anxious</h3>
+                        <p class="scripture text-lg italic mb-4">"Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God."</p>
+                        <p class="text-right">- Philippians 4:6</p>
+                    </div>
+
+                    <div class="bg-soft-beige p-6 rounded-xl">
+                        <h3 class="text-xl font-bold text-forest-green mb-2">When Needing Guidance</h3>
+                        <p class="scripture text-lg italic mb-4">"Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight."</p>
+                        <p class="text-right text-gray-600">- Proverbs 3:5-6</p>
+                    </div>
+
+                    <div class="bg-soft-beige p-6 rounded-xl">
+                        <h3 class="text-xl font-bold text-forest-green mb-2">When Feeling Weak</h3>
+                        <p class="scripture text-lg italic mb-4">"But those who hope in the Lord will renew their strength. They will soar on wings like eagles; they will run and not grow weary, they will walk and not be faint."</p>
+                        <p class="text-right text-gray-600">- Isaiah 40:31</p>
+                    </div>
+
+                    <div class="verse-highlight p-6 rounded-xl text-white">
+                        <h3 class="text-xl font-bold mb-2">When Fearing the Future</h3>
+                        <p class="scripture text-lg italic mb-4">"So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand."</p>
+                        <p class="text-right">- Isaiah 41:10</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spiritual Resources -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-forest-green mb-4">Spiritual Resources</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Tools to deepen your faith journey</p>
+            </div>
+
+            <div class="max-w-5xl mx-auto">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="devotional-card bg-white p-6 rounded-xl shadow-md">
+                        <div class="w-14 h-14 bg-royal-blue rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-podcast text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-forest-green mb-3">Weekly Podcast</h3>
+                        <p class="text-gray-700 mb-4">Listen to our weekly reflections and teachings on finding hope through faith.</p>
+                        <button class="text-royal-blue font-medium flex items-center">
+                            Listen Now <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+
+                    <div class="devotional-card bg-white p-6 rounded-xl shadow-md">
+                        <div class="w-14 h-14 bg-forest-green rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-book-open text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-forest-green mb-3">Reading Plans</h3>
+                        <p class="text-gray-700 mb-4">Follow our curated Bible reading plans focused on hope, healing, and service.</p>
+                        <button class="text-royal-blue font-medium flex items-center">
+                            View Plans <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+
+                    <div class="devotional-card bg-white p-6 rounded-xl shadow-md">
+                        <div class="w-14 h-14 bg-golden-yellow rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-users text-forest-green text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-forest-green mb-3">Faith Groups</h3>
+                        <p class="text-gray-700 mb-4">Join small groups for prayer, Bible study, and mutual encouragement.</p>
+                        <button class="text-royal-blue font-medium flex items-center">
+                            Find a Group <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 bg-forest-green text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Share Your Faith Journey</h2>
+            <p class="text-xl max-w-2xl mx-auto mb-8">We believe every story of faith can inspire others. Share how your faith has sustained you through challenges.</p>
+            <button id="share-story-btn" class="bg-golden-yellow text-forest-green px-8 py-3 rounded-lg font-bold text-lg">
+                Share Your Story
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-royal-blue text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                            <i class="fas fa-hands-helping text-royal-blue"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl">HopeLight Foundation</h3>
+                            <p class="text-xs text-golden-yellow">Malawi</p>
+                        </div>
+                    </div>
+                    <p class="text-sm">Bringing hope and light to communities across Malawi through faith in action.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-golden-yellow transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-golden-yellow transition">About Us</a></li>
+                        <li><a href="programs.html" class="hover:text-golden-yellow transition">Our Programs</a></li>
+                        <li><a href="get-involved.html" class="hover:text-golden-yellow transition">Get Involved</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Connect</h4>
+                    <ul class="space-y-2">
+                        <li><a href="stories.html" class="hover:text-golden-yellow transition">Stories of Hope</a></li>
+                        <li><a href="events.html" class="hover:text-golden-yellow transition">Events</a></li>
+                        <li><a href="faith-corner.html" class="hover:text-golden-yellow transition">Faith Corner</a></li>
+                        <li><a href="contact.html" class="hover:text-golden-yellow transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact Info</h4>
+                    <div class="space-y-2">
+                        <p class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-golden-yellow"></i>
+                            Lilongwe, Malawi
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-phone mr-2 text-golden-yellow"></i>
+                            +265 123 4567
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-golden-yellow"></i>
+                            info@hopelightmw.org
+                        </p>
+                    </div>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-royal-blue hover:bg-golden-yellow transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-royal-blue hover:bg-golden-yellow transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-royal-blue hover:bg-golden-yellow transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-400 mt-8 pt-8 text-sm text-center">
+                <p>&copy; <span id="current-year">2025</span> HopeLight Foundation Malawi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Prayer Request Modal -->
+    <div id="prayer-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-forest-green">Share Your Prayer Request</h3>
+                <button id="close-prayer-modal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="prayer-form">
+                <div class="mb-4">
+                    <label for="prayer-name" class="block text-gray-700 mb-2">Your Name (Optional)</label>
+                    <input type="text" id="prayer-name" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-forest-green">
+                </div>
+                <div class="mb-4">
+                    <label for="prayer-request" class="block text-gray-700 mb-2">Your Prayer Request</label>
+                    <textarea id="prayer-request" rows="5" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-forest-green" required></textarea>
+                </div>
+                <div class="mb-4">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="prayer-anonymous" class="mr-2">
+                        <span class="text-gray-700">Share anonymously</span>
+                    </label>
+                </div>
+                <div class="flex justify-end">
+                    <button type="submit" class="bg-forest-green text-white px-4 py-2 rounded-md hover:bg-green-800 transition">Submit Prayer Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Share Story Modal -->
+    <div id="story-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-forest-green">Share Your Faith Journey</h3>
+                <button id="close-story-modal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="story-form">
+                <div class="mb-4">
+                    <label for="story-name" class="block text-gray-700 mb-2">Your Name (Optional)</label>
+                    <input type="text" id="story-name" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-forest-green">
+                </div>
+                <div class="mb-4">
+                    <label for="story-title" class="block text-gray-700 mb-2">Story Title</label>
+                    <input type="text" id="story-title" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-forest-green" required>
+                </div>
+                <div class="mb-4">
+                    <label for="faith-story" class="block text-gray-700 mb-2">Your Faith Journey Story</label>
+                    <textarea id="faith-story" rows="6" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-forest-green" required></textarea>
+                </div>
+                <div class="mb-4">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="story-anonymous" class="mr-2">
+                        <span class="text-gray-700">Share anonymously</span>
+                    </label>
+                </div>
+                <div class="flex justify-end">
+                    <button type="submit" class="bg-forest-green text-white px-4 py-2 rounded-md hover:bg-green-800 transition">Share Your Story</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Fade in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in, .stagger-item');
+        
+        const fadeInOnScroll = function() {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        // Stagger animation for hero elements
+        const heroItems = document.querySelectorAll('.stagger-item');
+        window.addEventListener('load', () => {
+            heroItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.classList.add('visible');
+                }, index * 300);
+            });
+            
+            // Check elements on load
+            fadeInOnScroll();
+        });
+        
+        // Check elements on scroll
+        window.addEventListener('scroll', fadeInOnScroll);
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Set current date for devotional
+        const now = new Date();
+        const options = { month: 'long', day: 'numeric', year: 'numeric' };
+        document.getElementById('devotional-date').textContent = now.toLocaleDateString('en-US', options);
+
+        // Changing verses functionality
+        const heroVerses = [
+            { verse: '"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you, plans to give you hope and a future."', reference: 'Jeremiah 29:11' },
+            { verse: '"Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight."', reference: 'Proverbs 3:5-6' },
+            { verse: '"But those who hope in the Lord will renew their strength. They will soar on wings like eagles; they will run and not grow weary, they will walk and not be faint."', reference: 'Isaiah 40:31' },
+            { verse: '"So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand."', reference: 'Isaiah 41:10' }
+        ];
+
+        let currentHeroVerseIndex = 0;
+        
+        function changeHeroVerse() {
+            currentHeroVerseIndex = (currentHeroVerseIndex + 1) % heroVerses.length;
+            document.getElementById('hero-verse').textContent = heroVerses[currentHeroVerseIndex].verse;
+            document.getElementById('hero-verse-ref').textContent = `- ${heroVerses[currentHeroVerseIndex].reference}`;
+        }
+        
+        // Change verse every 10 seconds
+        setInterval(changeHeroVerse, 10000);
+
+        // Changing devotional content
+        const devotionals = [
+            {
+                title: "Hope in Hard Times",
+                passage: "Psalm 46:1-3",
+                verse: '"God is our refuge and strength, an ever-present help in trouble. Therefore we will not fear, though the earth give way and the mountains fall into the heart of the sea, though its waters roar and foam and the mountains quake with their surging."',
+                reflection: "In times of uncertainty and challenge, we can find comfort knowing that God is our constant source of strength. No matter what difficulties we face - whether personal struggles or community challenges - we are reminded that we don't face them alone."
+            },
+            {
+                title: "Peace That Surpasses",
+                passage: "Philippians 4:6-7",
+                verse: '"Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus."',
+                reflection: "When anxiety threatens to overwhelm us, we can turn to prayer. God invites us to bring all our concerns to Him, and in return, He offers a peace that goes beyond human comprehension - a peace that protects our hearts and minds."
+            },
+            {
+                title: "Strength in Weakness",
+                passage: "2 Corinthians 12:9-10",
+                verse: '"But he said to me, \'My grace is sufficient for you, for my power is made perfect in weakness.\' Therefore I will boast all the more gladly about my weaknesses, so that Christ\'s power may rest on me. That is why, for Christ\'s sake, I delight in weaknesses, in insults, in hardships, in persecutions, in difficulties. For when I am weak, then I am strong."',
+                reflection: "Our weaknesses are not obstacles to God's work but opportunities for His power to be displayed. When we feel inadequate, we can trust that God's grace is enough to sustain us and His strength is perfected in our weakness."
+            }
+        ];
+
+        let currentDevotionalIndex = 0;
+        
+        function changeDevotional() {
+            currentDevotionalIndex = (currentDevotionalIndex + 1) % devotionals.length;
+            document.getElementById('devotional-title').textContent = devotionals[currentDevotionalIndex].title;
+            document.getElementById('devotional-passage').textContent = devotionals[currentDevotionalIndex].passage;
+            document.getElementById('devotional-verse').textContent = devotionals[currentDevotionalIndex].verse;
+            document.getElementById('devotional-reflection').textContent = devotionals[currentDevotionalIndex].reflection;
+        }
+        
+        // Change devotional every 15 seconds
+        setInterval(changeDevotional, 15000);
+
+        // Share functionality// Share functionality
+document.getElementById('share-button').addEventListener('click', function(e) {
+    e.stopPropagation();
+    const shareOptions = document.getElementById('share-options');
+    shareOptions.classList.toggle('show');
+});
+
+// Close share options when clicking elsewhere
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('#share-options') && !e.target.closest('#share-button')) {
+        document.getElementById('share-options').classList.remove('show');
+    }
+});
+
+// Prevent share options from closing when clicking inside them
+document.getElementById('share-options').addEventListener('click', function(e) {
+    e.stopPropagation();
+});
+
+function shareOnWhatsApp() {
+    const devotionalTitle = document.getElementById('devotional-title').textContent;
+    const devotionalVerse = document.getElementById('devotional-verse').textContent;
+    const text = `Today's Devotional: ${devotionalTitle}\n\n${devotionalVerse}\n\nShared from HopeLight Foundation Malawi Faith Corner`;
+    const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+    document.getElementById('share-options').classList.remove('show');
+}
+
+function shareOnFacebook() {
+    const url = encodeURIComponent(window.location.href);
+    const title = encodeURIComponent("Daily Devotional - HopeLight Foundation Malawi");
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${title}`, '_blank');
+    document.getElementById('share-options').classList.remove('show');
+}
+
+function copyToClipboard() {
+    const devotionalTitle = document.getElementById('devotional-title').textContent;
+    const devotionalVerse = document.getElementById('devotional-verse').textContent;
+    const text = `Today's Devotional: ${devotionalTitle}\n\n${devotionalVerse}\n\nShared from HopeLight Foundation Malawi Faith Corner`;
+    
+    navigator.clipboard.writeText(text).then(function() {
+        alert('Devotional copied to clipboard!');
+        document.getElementById('share-options').classList.remove('show');
+    }, function(err) {
+        console.error('Could not copy text: ', err);
+        alert('Failed to copy to clipboard. Please try again.');
+        document.getElementById('share-options').classList.remove('show');
+    });
+}
+
+        // Prayer request modal
+        document.getElementById('prayer-request-btn').addEventListener('click', function() {
+            document.getElementById('prayer-modal').style.display = 'flex';
+        });
+
+        document.getElementById('close-prayer-modal').addEventListener('click', function() {
+            document.getElementById('prayer-modal').style.display = 'none';
+        });
+
+        document.getElementById('prayer-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for sharing your prayer request. We will lift it up in prayer.');
+            document.getElementById('prayer-modal').style.display = 'none';
+            this.reset();
+        });
+
+        // Share story modal
+        document.getElementById('share-story-btn').addEventListener('click', function() {
+            document.getElementById('story-modal').style.display = 'flex';
+        });
+
+        document.getElementById('close-story-modal').addEventListener('click', function() {
+            document.getElementById('story-modal').style.display = 'none';
+        });
+
+        document.getElementById('story-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for sharing your faith journey. Your story may inspire others!');
+            document.getElementById('story-modal').style.display = 'none';
+            this.reset();
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

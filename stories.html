@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stories of Hope - HopeLight Foundation Malawi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --royal-blue: #1E3A8A;
+            --golden-yellow: #FBBF24;
+            --soft-beige: #F5F5DC;
+            --forest-green: #14532D;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .scripture {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--forest-green);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            z-index: 1;
+        }
+        
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .stagger-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .story-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'royal-blue': '#1E3A8A',
+                        'golden-yellow': '#FBBF24',
+                        'soft-beige': '#F5F5DC',
+                        'forest-green': '#14532D',
+                    },
+                    fontFamily: {
+                        'heading': ['Montserrat', 'sans-serif'],
+                        'body': ['Open Sans', 'sans-serif'],
+                        'scripture': ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-royal-blue rounded-full flex items-center justify-center">
+                    <i class="fas fa-hands-helping text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-heading font-bold text-xl text-royal-blue">HopeLight Foundation</h1>
+                    <p class="text-xs text-forest-green">Malawi</p>
+                </div>
+            </a>
+        </div>
+
+        <nav class="hidden md:flex space-x-6">
+            <a href="index.html" class="nav-link text-royal-blue font-medium">Home</a>
+            <a href="about.html" class="nav-link text-royal-blue font-medium">About Us</a>
+            <a href="programs.html" class="nav-link text-royal-blue font-medium">Our Programs</a>
+            <a href="get-involved.html" class="nav-link text-royal-blue font-medium">Get Involved</a>
+            <a href="stories.html" class="nav-link text-royal-blue font-medium">Stories of Hope</a>
+            <a href="events.html" class="nav-link text-royal-blue font-medium">Events</a>
+            <a href="contact.html" class="nav-link text-royal-blue font-medium">Contact</a>
+            <a href="faith-corner.html" class="nav-link text-royal-blue font-medium">Faith Corner</a>
+        </nav>
+
+        <div class="md:hidden">
+            <button id="mobile-menu-button" class="text-royal-blue">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-4 shadow-lg">
+        <a href="index.html" class="block py-2 text-royal-blue">Home</a>
+        <a href="about.html" class="block py-2 text-royal-blue">About Us</a>
+        <a href="programs.html" class="block py-2 text-royal-blue">Our Programs</a>
+        <a href="get-involved.html" class="block py-2 text-royal-blue">Get Involved</a>
+        <a href="stories.html" class="block py-2 text-royal-blue">Stories of Hope</a>
+        <a href="events.html" class="block py-2 text-royal-blue">Events</a>
+        <a href="contact.html" class="block py-2 text-royal-blue">Contact</a>
+        <a href="faith-corner.html" class="block py-2 text-royal-blue">Faith Corner</a>
+    </div>
+</header>
+
+    <!-- Hero Section -->
+    <section class="hero-section bg-gradient-to-r from-golden-yellow/80 to-forest-green/80">
+        <div class="hero-bg parallax" style="background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');"></div>
+        <div class="hero-content text-white">
+            <div class="max-w-2xl fade-in visible">
+                <h1 class="font-heading font-bold text-4xl md:text-5xl mb-4">Stories of Hope</h1>
+                <p class="text-xl mb-6">Read inspiring testimonies of lives transformed through our programs in Malawi.</p>
+                <div class="bg-white/20 p-4 rounded-lg backdrop-blur-sm mb-6">
+                    <p class="font-scripture text-2xl italic">"I will give thanks to you, Lord, with all my heart; I will tell of all your wonderful deeds."</p>
+                    <p class="text-right mt-2">- Psalm 9:1</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Stories -->
+    <section class="py-16 bg-soft-beige">
+        <div class="container mx-auto px-4">
+            <h2 class="font-heading font-bold text-3xl text-royal-blue text-center mb-12 fade-in">Featured Stories</h2>
+            
+            <div class="grid grid-cols-1 gap-12">
+                <!-- Story 1 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden story-card stagger-item">
+                    <div class="md:flex">
+                        <div class="md:w-2/5">
+                            <div class="h-64 md:h-full bg-gradient-to-r from-royal-blue to-forest-green flex items-center justify-center">
+                                <i class="fas fa-user text-white text-7xl"></i>
+                            </div>
+                        </div>
+                        <div class="md:w-3/5 p-8">
+                            <h3 class="font-heading font-bold text-2xl text-forest-green mb-4">Grace's Journey to Independence</h3>
+                            <p class="text-gray-700 mb-4">Grace, a widow with three children, struggled to provide for her family after her husband's passing. With no source of income, she feared her children would have to drop out of school.</p>
+                            <p class="text-gray-700 mb-6">Through our Women's Empowerment Program, Grace received business training and a small loan to start a tailoring business. Today, she not only supports her family but also employs two other women from her community.</p>
+                            <div class="bg-soft-beige p-4 rounded-lg">
+                                <p class="font-scripture text-royal-blue italic">"HopeLight Foundation didn't just give me a loan; they gave me hope. Through their training and support, I've been able to provide for my family and send all my children to school. God has truly blessed me through this ministry."</p>
+                                <p class="text-right text-forest-green font-medium mt-2">- Grace, Lilongwe</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Story 2 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden story-card stagger-item">
+                    <div class="md:flex flex-row-reverse">
+                        <div class="md:w-2/5">
+                            <div class="h-64 md:h-full bg-gradient-to-r from-forest-green to-golden-yellow flex items-center justify-center">
+                                <i class="fas fa-user text-white text-7xl"></i>
+                            </div>
+                        </div>
+                        <div class="md:w-3/5 p-8">
+                            <h3 class="font-heading font-bold text-2xl text-forest-green mb-4">David's Educational Success</h3>
+                            <p class="text-gray-700 mb-4">David grew up in a remote village with limited educational opportunities. His parents, subsistence farmers, couldn't afford school fees after primary school.</p>
+                            <p class="text-gray-700 mb-6">Through our Child Education Program, David received a scholarship to continue his education. He excelled in his studies and recently became the first person from his village to attend university, where he's studying medicine.</p>
+                            <div class="bg-soft-beige p-4 rounded-lg">
+                                <p class="font-scripture text-royal-blue italic">"I always dreamed of becoming a doctor, but without HopeLight Foundation, it would have remained just a dream. Now I'm in medical school, and I plan to return to my community to serve those in need. This is God's plan for my life."</p>
+                                <p class="text-right text-forest-green font-medium mt-2">- David, Blantyre</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Story 3 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden story-card stagger-item">
+                    <div class="md:flex">
+                        <div class="md:w-2/5">
+                            <div class="h-64 md:h-full bg-gradient-to-r from-golden-yellow to-royal-blue flex items-center justify-center">
+                                <i class="fas fa-user text-white text-7xl"></i>
+                            </div>
+                        </div>
+                        <div class="md:w-3/5 p-8">
+                            <h3 class="font-heading font-bold text-2xl text-forest-green mb-4">The Mwale Family's Transformation</h3>
+                            <p class="text-gray-700 mb-4">The Mwale family struggled with food insecurity and poor health. Their youngest child, Chikondi, was frequently sick with malaria and malnutrition.</p>
+                            <p class="text-gray-700 mb-6">Through our integrated programs, the family received healthcare, nutritional support, and agricultural training. They now have a productive vegetable garden and the knowledge to prevent common illnesses.</p>
+                            <div class="bg-soft-beige p-4 rounded-lg">
+                                <p class="font-scripture text-royal-blue italic">"We thank God for HopeLight Foundation. Our children are healthy, we have enough food, and we've learned how to grow our own vegetables. The prayers and support have changed our lives completely."</p>
+                                <p class="text-right text-forest-green font-medium mt-2">- Mr. & Mrs. Mwale, Mzuzu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-royal-blue text-white font-bold px-6 py-3 rounded-lg hover:bg-blue-800 transition duration-300">Load More Stories</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Testimonials -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="font-heading font-bold text-3xl text-royal-blue text-center mb-12 fade-in">Video Testimonials</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gray-200 h-64 rounded-lg flex items-center justify-center stagger-item">
+                    <div class="text-center">
+                        <i class="fas fa-play-circle text-royal-blue text-6xl mb-4"></i>
+                        <p class="text-gray-700 font-medium">Grace's Story: From Widow to Business Owner</p>
+                        <p class="text-gray-600 text-sm mt-2">Watch how our women's program transformed one family's life</p>
+                    </div>
+                </div>
+                <div class="bg-gray-200 h-64 rounded-lg flex items-center justify-center stagger-item">
+                    <div class="text-center">
+                        <i class="fas fa-play-circle text-royal-blue text-6xl mb-4"></i>
+                        <p class="text-gray-700 font-medium">Education Transformation in Rural Malawi</p>
+                        <p class="text-gray-600 text-sm mt-2">See how education support is changing children's futures</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Statistics -->
+    <section class="py-16 bg-gradient-to-r from-forest-green to-royal-blue text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="font-heading font-bold text-3xl mb-12 fade-in">Lives Transformed</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="testimonial-card p-6 rounded-lg stagger-item">
+                    <p class="font-heading font-bold text-4xl mb-2">500+</p>
+                    <p class="text-lg">Children Educated</p>
+                </div>
+                <div class="testimonial-card p-6 rounded-lg stagger-item">
+                    <p class="font-heading font-bold text-4xl mb-2">150+</p>
+                    <p class="text-lg">Women Empowered</p>
+                </div>
+                <div class="testimonial-card p-6 rounded-lg stagger-item">
+                    <p class="font-heading font-bold text-4xl mb-2">2,000+</p>
+                    <p class="text-lg">Patients Treated</p>
+                </div>
+                <div class="testimonial-card p-6 rounded-lg stagger-item">
+                    <p class="font-heading font-bold text-4xl mb-2">200+</p>
+                    <p class="text-lg">Adults Literate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Stories Grid -->
+    <section class="py-16 bg-soft-beige">
+        <div class="container mx-auto px-4">
+            <h2 class="font-heading font-bold text-3xl text-royal-blue text-center mb-12 fade-in">More Stories of Hope</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden story-card stagger-item">
+                    <div class="h-48 bg-gradient-to-r from-royal-blue to-forest-green flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading font-bold text-xl text-forest-green mb-3">From Dropout to Top Student</h3>
+                        <p class="text-gray-700 mb-4">How educational support helped Maria overcome poverty and excel in school.</p>
+                        <a href="#" class="text-royal-blue font-medium hover:underline">Read Full Story →</a>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md overflow-hidden story-card stagger-item">
+                    <div class="h-48 bg-gradient-to-r from-forest-green to-golden-yellow flex items-center justify-center">
+                        <i class="fas fa-store text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading font-bold text-xl text-forest-green mb-3">A Business Born from Hope</h3>
+                        <p class="text-gray-700 mb-4">Sarah's journey from unemployment to successful entrepreneur through our microfinance program.</p>
+                        <a href="#" class="text-royal-blue font-medium hover:underline">Read Full Story →</a>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md overflow-hidden story-card stagger-item">
+                    <div class="h-48 bg-gradient-to-r from-golden-yellow to-royal-blue flex items-center justify-center">
+                        <i class="fas fa-heartbeat text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading font-bold text-xl text-forest-green mb-3">Health Restored, Hope Renewed</h3>
+                        <p class="text-gray-700 mb-4">How our mobile clinic saved a community from a malaria outbreak.</p>
+                        <a href="#" class="text-royal-blue font-medium hover:underline">Read Full Story →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Share Your Story -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="font-heading font-bold text-3xl text-royal-blue text-center mb-12 fade-in">Share Your Story</h2>
+            
+            <div class="max-w-2xl mx-auto bg-soft-beige p-8 rounded-lg shadow-md stagger-item">
+                <h3 class="font-heading font-bold text-2xl text-forest-green mb-6 text-center">Has HopeLight Foundation Impacted Your Life?</h3>
+                <p class="text-gray-700 mb-6 text-center">We'd love to hear how our programs have made a difference in your life or community. Your story could inspire others to support our mission.</p>
+                
+                <form class="space-y-4">
+                    <div>
+                        <label for="story-name" class="block text-gray-700 mb-2">Your Name</label>
+                        <input type="text" id="story-name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-royal-blue focus:border-royal-blue">
+                    </div>
+                    
+                    <div>
+                        <label for="story-email" class="block text-gray-700 mb-2">Email Address</label>
+                        <input type="email" id="story-email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-royal-blue focus:border-royal-blue">
+                    </div>
+                    
+                    <div>
+                        <label for="story-location" class="block text-gray-700 mb-2">Location (Village/Town)</label>
+                        <input type="text" id="story-location" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-royal-blue focus:border-royal-blue">
+                    </div>
+                    
+                    <div>
+                        <label for="story-program" class="block text-gray-700 mb-2">Which program impacted you?</label>
+                        <select id="story-program" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-royal-blue focus:border-royal-blue">
+                            <option value="">Select a program</option>
+                            <option value="education">Child Education</option>
+                            <option value="women">Women Empowerment</option>
+                            <option value="health">Healthcare</option>
+                            <option value="community">Community Development</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="story-content" class="block text-gray-700 mb-2">Your Story</label>
+                        <textarea id="story-content" rows="6" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-royal-blue focus:border-royal-blue" placeholder="Tell us your story of hope and transformation..."></textarea>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <input id="story-consent" type="checkbox" class="h-4 w-4 text-royal-blue focus:ring-royal-blue border-gray-300 rounded">
+                        <label for="story-consent" class="ml-3 block text-sm text-gray-700">I give permission for HopeLight Foundation to share my story (we will contact you first)</label>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-forest-green text-white font-bold py-3 rounded-lg hover:bg-green-800 transition duration-300">Share My Story</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 bg-gradient-to-r from-royal-blue to-forest-green text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="font-heading font-bold text-3xl mb-4 fade-in">Inspired by These Stories?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto fade-in">Your support can help create more stories of hope and transformation in Malawi.</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4 stagger-item">
+                <a href="donate.html" class="bg-golden-yellow text-royal-blue font-bold px-6 py-3 rounded-lg hover:bg-yellow-500 transition duration-300">Donate Now</a>
+                <a href="get-involved.html" class="bg-white text-forest-green font-bold px-6 py-3 rounded-lg hover:bg-gray-100 transition duration-300">Get Involved</a>
+            </div>
+        </div>
+    </section>
+
+     <!-- Footer -->
+    <footer class="bg-royal-blue text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                            <i class="fas fa-hands-helping text-royal-blue"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl">HopeLight Foundation</h3>
+                            <p class="text-xs text-golden-yellow">Malawi</p>
+                        </div>
+                    </div>
+                    <p class="text-sm">Bringing hope and light to communities across Malawi through faith in action.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-golden-yellow transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-golden-yellow transition">About Us</a></li>
+                        <li><a href="programs.html" class="hover:text-golden-yellow transition">Our Programs</a></li>
+                        <li><a href="get-involved.html" class="hover:text-golden-yellow transition">Get Involved</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Connect</h4>
+                    <ul class="space-y-2">
+                        <li><a href="stories.html" class="hover:text-golden-yellow transition">Stories of Hope</a></li>
+                        <li><a href="events.html" class="hover:text-golden-yellow transition">Events</a></li>
+                        <li><a href="faith-corner.html" class="hover:text-golden-yellow transition">Faith Corner</a></li>
+                        <li><a href="contact.html" class="hover:text-golden-yellow transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact Info</h4>
+                    <div class="space-y-2">
+                        <p class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-golden-yellow"></i>
+                            Lilongwe, Malawi
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-phone mr-2 text-golden-yellow"></i>
+                            +265 123 4567
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-golden-yellow"></i>
+                            info@hopelightmw.org
+                        </p>
+                    </div>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-royal-blue hover:bg-golden-yellow transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-royal-blue hover:bg-golden-yellow transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-royal-blue hover:bg-golden-yellow transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-400 mt-8 pt-8 text-sm text-center">
+                <p>&copy; <span id="current-year">2025</span> HopeLight Foundation Malawi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Animation observer
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all fade-in and stagger items
+            document.querySelectorAll('.fade-in, .stagger-item').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Check initial elements in view
+            const checkInitialElements = () => {
+                document.querySelectorAll('.fade-in, .stagger-item').forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 100) {
+                        el.classList.add('visible');
+                    }
+                });
+            };
+
+            // Run after a short delay to ensure DOM is ready
+            setTimeout(checkInitialElements, 100);
+        });
+
+        // Add active class to current page in navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

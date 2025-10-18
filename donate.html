@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - HopeLight Foundation Malawi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --royal-blue: #1E3A8A;
+            --golden-yellow: #FBBF24;
+            --soft-beige: #F5F5DC;
+            --forest-green: #14532D;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .scripture {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--forest-green);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            z-index: 1;
+        }
+        
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .stagger-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .donation-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .donation-option:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .donation-option.selected {
+            background-color: var(--golden-yellow);
+            color: var(--royal-blue);
+        }
+        
+        .impact-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .impact-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'royal-blue': '#1E3A8A',
+                        'golden-yellow': '#FBBF24',
+                        'soft-beige': '#F5F5DC',
+                        'forest-green': '#14532D',
+                    },
+                    fontFamily: {
+                        'heading': ['Montserrat', 'sans-serif'],
+                        'body': ['Open Sans', 'sans-serif'],
+                        'scripture': ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-royal-blue rounded-full flex items-center justify-center">
+                    <i class="fas fa-hands-helping text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-heading font-bold text-xl text-royal-blue">HopeLight Foundation</h1>
+                    <p class="text-xs text-forest-green">Malawi</p>
+                </div>
+            </a>
+        </div>
+
+        <nav class="hidden md:flex space-x-6">
+            <a href="index.html" class="nav-link text-royal-blue font-medium">Home</a>
+            <a href="about.html" class="nav-link text-royal-blue font-medium">About Us</a>
+            <a href="programs.html" class="nav-link text-royal-blue font-medium">Our Programs</a>
+            <a href="get-involved.html" class="nav-link text-royal-blue font-medium">Get Involved</a>
+            <a href="stories.html" class="nav-link text-royal-blue font-medium">Stories of Hope</a>
+            <a href="events.html" class="nav-link text-royal-blue font-medium">Events</a>
+            <a href="contact.html" class="nav-link text-royal-blue font-medium">Contact</a>
+            <a href="faith-corner.html" class="nav-link text-royal-blue font-medium">Faith Corner</a>
+        </nav>
+
+        <div class="md:hidden">
+            <button id="mobile-menu-button" class="text-royal-blue">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-4 shadow-lg">
+        <a href="index.html" class="block py-2 text-royal-blue">Home</a>
+        <a href="about.html" class="block py-2 text-royal-blue">About Us</a>
+        <a href="programs.html" class="block py-2 text-royal-blue">Our Programs</a>
+        <a href="get-involved.html" class="block py-2 text-royal-blue">Get Involved</a>
+        <a href="stories.html" class="block py-2 text-royal-blue">Stories of Hope</a>
+        <a href="events.html" class="block py-2 text-royal-blue">Events</a>
+        <a href="contact.html" class="block py-2 text-royal-blue">Contact</a>
+        <a href="faith-corner.html" class="block py-2 text-royal-blue">Faith Corner</a>
+    </div>
+</header>
+
+    <!-- Hero Section -->
+    <section class="hero-section bg-gradient-to-r from-royal-blue/80 to-forest-green/80">
+        <div class="hero-bg parallax" style="background-image: url('https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');"></div>
+        <div class="hero-content text-white">
+            <div class="max-w-2xl fade-in visible">
+                <h1 class="font-heading font-bold text-4xl md:text-5xl mb-4">Transform Lives in Malawi</h1>
+                <p class="text-xl mb-6">Your donation in Malawi Kwacha directly supports education, healthcare, and empowerment programs for women and children in our communities.</p>
+                <div class="bg-white/20 p-4 rounded-lg backdrop-blur-sm mb-6">
+                    <p class="font-scripture text-2xl italic">"Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver."</p>
+                    <p class="text-right mt-2">- 2 Corinthians 9:7</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Options -->
+    <section class="py-16 bg-soft-beige">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-heading font-bold text-3xl text-royal-blue text-center mb-12 fade-in">Make a Donation in Malawi Kwacha</h2>
+                
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden stagger-item">
+                    <div class="p-8">
+                        <h3 class="font-heading font-bold text-2xl text-forest-green mb-6 text-center">Select Donation Amount</h3>
+                        
+                        <!-- Donation Options in Malawi Kwacha -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                            <div class="donation-option bg-soft-beige py-4 rounded-lg font-bold text-lg text-center" data-amount="5000">
+                                MKW 5,000
+                            </div>
+                            <div class="donation-option bg-soft-beige py-4 rounded-lg font-bold text-lg text-center" data-amount="10000">
+                                MKW 10,000
+                            </div>
+                            <div class="donation-option bg-soft-beige py-4 rounded-lg font-bold text-lg text-center" data-amount="20000">
+                                MKW 20,000
+                            </div>
+                            <div class="donation-option bg-soft-beige py-4 rounded-lg font-bold text-lg text-center" data-amount="50000">
+                                MKW 50,000
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <label for="custom-amount" class="block text-left font-medium text-gray-700 mb-2">
+                                Or enter a custom amount in Malawi Kwacha:
+                            </label>
+                            <div class="flex">
+                                <span class="inline-flex items-center px-4 rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-lg">MKW</span>
+                                <input type="number" id="custom-amount" class="flex-1 min-w-0 block w-full px-4 py-3 rounded-none border border-gray-300 focus:ring-royal-blue focus:border-royal-blue text-lg" placeholder="Enter amount">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <h4 class="font-heading font-bold text-lg text-royal-blue mb-4">Where would you like your donation to go?</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="flex items-center">
+                                    <input id="where-most-needed" type="radio" name="donation-purpose" class="h-4 w-4 text-royal-blue focus:ring-royal-blue border-gray-300" checked>
+                                    <label for="where-most-needed" class="ml-3 block text-sm font-medium text-gray-700">Where Most Needed</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input id="child-education" type="radio" name="donation-purpose" class="h-4 w-4 text-royal-blue focus:ring-royal-blue border-gray-300">
+                                    <label for="child-education" class="ml-3 block text-sm font-medium text-gray-700">Child Education</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input id="women-empowerment" type="radio" name="donation-purpose" class="h-4 w-4 text-royal-blue focus:ring-royal-blue border-gray-300">
+                                    <label for="women-empowerment" class="ml-3 block text-sm font-medium text-gray-700">Women Empowerment</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input id="healthcare" type="radio" name="donation-purpose" class="h-4 w-4 text-royal-blue focus:ring-royal-blue border-gray-300">
+                                    <label for="healthcare" class="ml-3 block text-sm font-medium text-gray-700">Healthcare Programs</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button id="donate-button" class="w-full bg-golden-yellow text-royal-blue font-bold py-4 rounded-lg text-xl hover:bg-yellow-500 transition duration-300 mb-6">
+                            Donate Now
+                        </button>
+                        
+                        <div class="flex items-center justify-center space-x-4 mb-6">
+                            <span class="text-gray-600">Secure payment with:</span>
+                            <i class="fab fa-cc-paypal text-royal-blue text-2xl"></i>
+                            <i class="fab fa-cc-visa text-royal-blue text-2xl"></i>
+                            <i class="fab fa-cc-mastercard text-royal-blue text-2xl"></i>
+                            <i class="fab fa-cc-amex text-royal-blue text-2xl"></i>
+                        </div>
+                        
+                        <p class="text-center text-gray-600 text-sm">All donations are secure and directly support our programs in Malawi. We also accept bank transfers and mobile money.</p>
+                    </div>
+                    
+                    <div class="bg-forest-green text-white p-6">
+                        <h3 class="font-heading font-bold text-xl mb-4">Other Ways to Give in Malawi</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="text-center">
+                                <i class="fas fa-mobile-alt text-2xl mb-2"></i>
+                                <p class="font-medium">Mobile Money</p>
+                                <p class="text-sm">Airtel Money: +265 991 234 567</p>
+                                <p class="text-sm">TNM Mpamba: +265 888 123 456</p>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-university text-2xl mb-2"></i>
+                                <p class="font-medium">Bank Transfer</p>
+                                <p class="text-sm">National Bank of Malawi</p>
+                                <p class="text-sm">Account: 1001234567</p>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-envelope text-2xl mb-2"></i>
+                                <p class="font-medium">In-Person</p>
+                                <p class="text-sm">Visit our office in Lilongwe</p>
+                                <p class="text-sm">or regional centers</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact of Donations -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="font-heading font-bold text-3xl text-royal-blue text-center mb-12 fade-in">Your Donation Makes an Impact</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center impact-card stagger-item">
+                    <div class="w-24 h-24 bg-royal-blue rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-book text-white text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-forest-green mb-3">MKW 25,000</h3>
+                    <p class="text-gray-700">Provides school supplies, uniform and books for one child for an entire year</p>
+                </div>
+                
+                <div class="text-center impact-card stagger-item">
+                    <div class="w-24 h-24 bg-forest-green rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-stethoscope text-white text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-forest-green mb-3">MKW 50,000</h3>
+                    <p class="text-gray-700">Covers medical care and medication for 5 patients at our mobile clinic</p>
+                </div>
+                
+                <div class="text-center impact-card stagger-item">
+                    <div class="w-24 h-24 bg-golden-yellow rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-seedling text-royal-blue text-3xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-forest-green mb-3">MKW 100,000</h3>
+                    <p class="text-gray-700">Provides business startup kit and training for one woman entrepreneur</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Monthly Giving -->
+    <section class="py-16 bg-soft-beige">
+        <div class="container mx-auto px-4">
+            <h2 class="font-heading font-bold text-3xl text-royal-blue text-center mb-12 fade-in">Become a Monthly Partner</h2>
+            
+            <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-md stagger-item">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-heading font-bold text-2xl text-forest-green mb-4">Sustained Impact</h3>
+                        <p class="text-gray-700 mb-4">Monthly giving in Malawi Kwacha provides consistent support that allows us to plan ahead and make long-term commitments to the communities we serve.</p>
+                        <ul class="text-gray-700 space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-forest-green mt-1 mr-2"></i>
+                                <span>Predictable funding for ongoing programs</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-forest-green mt-1 mr-2"></i>
+                                <span>Ability to respond quickly to emergencies</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-forest-green mt-1 mr-2"></i>
+                                <span>Lower administrative costs</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-forest-green mt-1 mr-2"></i>
+                                <span>Regular updates on your impact</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-heading font-bold text-2xl text-forest-green mb-4">Monthly Giving Levels</h3>
+                        <div class="space-y-4">
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-heading font-bold text-lg text-royal-blue">Hope Builder</h4>
+                                    <span class="bg-forest-green text-white px-3 py-1 rounded-full text-sm font-bold">MKW 25,000/month</span>
+                                </div>
+                                <p class="text-gray-700 text-sm">Provides education support for one child monthly</p>
+                            </div>
+                            
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-heading font-bold text-lg text-royal-blue">Life Changer</h4>
+                                    <span class="bg-royal-blue text-white px-3 py-1 rounded-full text-sm font-bold">MKW 50,000/month</span>
+                                </div>
+                                <p class="text-gray-700 text-sm">Supports healthcare for 10 patients monthly</p>
+                            </div>
+                            
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-heading font-bold text-lg text-royal-blue">Transformation Partner</h4>
+                                    <span class="bg-golden-yellow text-royal-blue px-3 py-1 rounded-full text-sm font-bold">MKW 100,000/month</span>
+                                </div>
+                                <p class="text-gray-700 text-sm">Empowers one woman entrepreneur monthly</p>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full bg-forest-green text-white font-bold py-3 rounded-lg mt-6 hover:bg-green-800 transition duration-300">Become a Monthly Partner</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donor Testimonials -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="font-heading font-bold text-3xl text-royal-blue text-center mb-12 fade-in">What Our Supporters Say</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-soft-beige p-6 rounded-lg stagger-item">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-royal-blue rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-forest-green">Chimwemwe Banda</h4>
+                            <p class="text-gray-600 text-sm">Local Business Owner, Lilongwe</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"As a Malawian, I'm proud to support HopeLight Foundation. They're truly transforming communities right here in our country. My monthly donation stays local and makes a real difference."</p>
+                </div>
+                
+                <div class="bg-soft-beige p-6 rounded-lg stagger-item">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-forest-green rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-forest-green">St. Mary's Parish</h4>
+                            <p class="text-gray-600 text-sm">Church Partnership, Blantyre</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Our congregation has supported HopeLight for 3 years. We appreciate their transparency and how they involve local churches in identifying community needs."</p>
+                </div>
+                
+                <div class="bg-soft-beige p-6 rounded-lg stagger-item">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-golden-yellow rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-royal-blue"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-forest-green">Tione Phiri</h4>
+                            <p class="text-gray-600 text-sm">University Student, Mzuzu</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"I give what I can as a student because I've seen HopeLight's work firsthand. They helped my younger sister stay in school when our family struggled. Now I want to help others."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financial Transparency -->
+    <section class="py-16 bg-soft-beige">
+        <div class="container mx-auto px-4">
+            <h2 class="font-heading font-bold text-3xl text-royal-blue text-center mb-12 fade-in">Financial Transparency</h2>
+            
+            <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-md stagger-item">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-heading font-bold text-2xl text-forest-green mb-4">Our Commitment to Malawi</h3>
+                        <p class="text-gray-700 mb-4">We are committed to the highest standards of financial integrity and transparency. As a Malawian NGO, we ensure that 85% of every Kwacha donated goes directly to our programs.</p>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-forest-green mt-1 mr-2"></i>
+                                <span>Annual independent financial audits</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-forest-green mt-1 mr-2"></i>
+                                <span>Detailed program reporting in local context</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-forest-green mt-1 mr-2"></i>
+                                <span>Regular updates to donors</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-forest-green mt-1 mr-2"></i>
+                                <span>Publicly available annual reports</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-heading font-bold text-2xl text-forest-green mb-4">How Your Malawi Kwacha is Used</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-700">Program Services</span>
+                                    <span class="text-forest-green font-bold">85%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-forest-green h-2 rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-700">Administrative Costs</span>
+                                    <span class="text-royal-blue font-bold">10%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-royal-blue h-2 rounded-full" style="width: 10%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-700">Fundraising</span>
+                                    <span class="text-golden-yellow font-bold">5%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-golden-yellow h-2 rounded-full" style="width: 5%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="about.html" class="inline-block mt-6 bg-royal-blue text-white font-bold px-6 py-3 rounded-lg hover:bg-blue-800 transition duration-300">View Our Annual Report</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Call to Action -->
+    <section class="py-16 bg-gradient-to-r from-forest-green to-royal-blue text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="font-heading font-bold text-3xl mb-4 fade-in">Ready to Make a Difference in Malawi?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto fade-in">Your donation in Malawi Kwacha today can transform lives and bring hope to women and children in our communities.</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4 stagger-item">
+                <button class="bg-golden-yellow text-royal-blue font-bold px-6 py-3 rounded-lg hover:bg-yellow-500 transition duration-300">Donate Now</button>
+                <a href="get-involved.html" class="bg-white text-forest-green font-bold px-6 py-3 rounded-lg hover:bg-gray-100 transition duration-300">Other Ways to Give</a>
+            </div>
+        </div>
+    </section>
+
+   <!-- Footer -->
+    <footer class="bg-royal-blue text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                            <i class="fas fa-hands-helping text-royal-blue"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl">HopeLight Foundation</h3>
+                            <p class="text-xs text-golden-yellow">Malawi</p>
+                        </div>
+                    </div>
+                    <p class="text-sm">Bringing hope and light to communities across Malawi through faith in action.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-golden-yellow transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-golden-yellow transition">About Us</a></li>
+                        <li><a href="programs.html" class="hover:text-golden-yellow transition">Our Programs</a></li>
+                        <li><a href="get-involved.html" class="hover:text-golden-yellow transition">Get Involved</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Connect</h4>
+                    <ul class="space-y-2">
+                        <li><a href="stories.html" class="hover:text-golden-yellow transition">Stories of Hope</a></li>
+                        <li><a href="events.html" class="hover:text-golden-yellow transition">Events</a></li>
+                        <li><a href="faith-corner.html" class="hover:text-golden-yellow transition">Faith Corner</a></li>
+                        <li><a href="contact.html" class="hover:text-golden-yellow transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact Info</h4>
+                    <div class="space-y-2">
+                        <p class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-golden-yellow"></i>
+                            Lilongwe, Malawi
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-phone mr-2 text-golden-yellow"></i>
+                            +265 123 4567
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-golden-yellow"></i>
+                            info@hopelightmw.org
+                        </p>
+                    </div>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-royal-blue hover:bg-golden-yellow transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-royal-blue hover:bg-golden-yellow transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-royal-blue hover:bg-golden-yellow transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-400 mt-8 pt-8 text-sm text-center">
+                <p>&copy; <span id="current-year">2025</span> HopeLight Foundation Malawi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Donation option selection
+        document.addEventListener('DOMContentLoaded', function() {
+            const donationOptions = document.querySelectorAll('.donation-option');
+            const customAmountInput = document.getElementById('custom-amount');
+            
+            donationOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options
+                    donationOptions.forEach(opt => {
+                        opt.classList.remove('selected');
+                        opt.classList.remove('bg-golden-yellow', 'text-royal-blue');
+                        opt.classList.add('bg-soft-beige');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    this.classList.add('bg-golden-yellow', 'text-royal-blue');
+                    this.classList.remove('bg-soft-beige');
+                    
+                    // Set custom amount to selected value
+                    const amount = this.getAttribute('data-amount');
+                    customAmountInput.value = amount;
+                });
+            });
+            
+            // Clear selection when custom amount is entered
+            customAmountInput.addEventListener('input', function() {
+                donationOptions.forEach(opt => {
+                    opt.classList.remove('selected');
+                    opt.classList.remove('bg-golden-yellow', 'text-royal-blue');
+                    opt.classList.add('bg-soft-beige');
+                });
+            });
+        });
+
+        // Animation observer
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all fade-in and stagger items
+            document.querySelectorAll('.fade-in, .stagger-item').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Check initial elements in view
+            const checkInitialElements = () => {
+                document.querySelectorAll('.fade-in, .stagger-item').forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 100) {
+                        el.classList.add('visible');
+                    }
+                });
+            };
+
+            // Run after a short delay to ensure DOM is ready
+            setTimeout(checkInitialElements, 100);
+        });
+
+        // Add active class to current page in navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

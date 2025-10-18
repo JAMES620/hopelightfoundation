@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - HopeLight Foundation Malawi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --royal-blue: #1E3A8A;
+            --golden-yellow: #FBBF24;
+            --soft-beige: #F5F5DC;
+            --forest-green: #14532D;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .scripture {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--forest-green);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            z-index: 1;
+        }
+        
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .stagger-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .event-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .calendar-day {
+            transition: all 0.3s ease;
+        }
+        
+        .calendar-day:hover {
+            background-color: var(--royal-blue);
+            color: white;
+        }
+        
+        .calendar-day.has-event {
+            background-color: var(--forest-green);
+            color: white;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'royal-blue': '#1E3A8A',
+                        'golden-yellow': '#FBBF24',
+                        'soft-beige': '#F5F5DC',
+                        'forest-green': '#14532D',
+                    },
+                    fontFamily: {
+                        'heading': ['Montserrat', 'sans-serif'],
+                        'body': ['Open Sans', 'sans-serif'],
+                        'scripture': ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-royal-blue rounded-full flex items-center justify-center">
+                    <i class="fas fa-hands-helping text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-heading font-bold text-xl text-royal-blue">HopeLight Foundation</h1>
+                    <p class="text-xs text-forest-green">Malawi</p>
+                </div>
+            </a>
+        </div>
+
+        <nav class="hidden md:flex space-x-6">
+            <a href="index.html" class="nav-link text-royal-blue font-medium">Home</a>
+            <a href="about.html" class="nav-link text-royal-blue font-medium">About Us</a>
+            <a href="programs.html" class="nav-link text-royal-blue font-medium">Our Programs</a>
+            <a href="get-involved.html" class="nav-link text-royal-blue font-medium">Get Involved</a>
+            <a href="stories.html" class="nav-link text-royal-blue font-medium">Stories of Hope</a>
+            <a href="events.html" class="nav-link text-royal-blue font-medium">Events</a>
+            <a href="contact.html" class="nav-link text-royal-blue font-medium">Contact</a>
+            <a href="faith-corner.html" class="nav-link text-royal-blue font-medium">Faith Corner</a>
+        </nav>
+
+        <div class="md:hidden">
+            <button id="mobile-menu-button" class="text-royal-blue">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-4 shadow-lg">
+        <a href="index.html" class="block py-2 text-royal-blue">Home</a>
+        <a href="about.html" class="block py-2 text-royal-blue">About Us</a>
+        <a href="programs.html" class="block py-2 text-royal-blue">Our Programs</a>
+        <a href="get-involved.html" class="block py-2 text-royal-blue">Get Involved</a>
+        <a href="stories.html" class="block py-2 text-royal-blue">Stories of Hope</a>
+        <a href="events.html" class="block py-2 text-royal-blue">Events</a>
+        <a href="contact.html" class="block py-2 text-royal-blue">Contact</a>
+        <a href="faith-corner.html" class="block py-2 text-royal-blue">Faith Corner</a>
+    </div>
+</header>
+
+    <!-- Hero Section -->
+    <section class="hero-section bg-gradient-to-r from-royal-blue/80 to-golden-yellow/80">
+        <div class="hero-bg parallax" style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');"></div>
+        <div class="hero-content text-white">
+            <div class="max-w-2xl fade-in visible">
+                <h1 class="font-heading font-bold text-4xl md:text-5xl mb-4">Upcoming Events</h1>
+                <p class="text-xl mb-6">Join us for charity drives, church partnerships, training sessions, and community gatherings.</p>
+                <div class="bg-white/20 p-4 rounded-lg backdrop-blur-sm mb-6">
+                    <p class="font-scripture text-2xl italic">"Let us not become weary in doing good, for at the proper time we will reap a harvest if we do not give up."</p>
+                    <p class="text-right mt-2">- Galatians 6:9</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Calendar -->
+    <section class="py-16 bg-soft-beige">
+        <div class="container mx-auto px-4">
+            <h2 class="font-heading font-bold text-3xl text-royal-blue text-center mb-12 fade-in">Events Calendar</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- Month Navigation -->
+                <div class="flex justify-between items-center mb-8">
+                    <button class="bg-royal-blue text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition duration-300">
+                        <i class="fas fa-chevron-left mr-2"></i> Previous Month
+                    </button>
+                    <h3 class="font-heading font-bold text-2xl text-forest-green">October 2023</h3>
+                    <button class="bg-royal-blue text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition duration-300">
+                        Next Month <i class="fas fa-chevron-right ml-2"></i>
+                    </button>
+                </div>
+                
+                <!-- Events List -->
+                <div class="space-y-6">
+                    <!-- Event 1 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden event-card stagger-item">
+                        <div class="md:flex">
+                            <div class="md:w-1/4 bg-royal-blue text-white p-6 flex flex-col items-center justify-center">
+                                <p class="text-3xl font-bold">15</p>
+                                <p class="text-lg">OCT</p>
+                                <p class="mt-2">9:00 AM - 2:00 PM</p>
+                            </div>
+                            <div class="md:w-3/4 p-6">
+                                <h3 class="font-heading font-bold text-2xl text-forest-green mb-2">Community Health Fair</h3>
+                                <p class="text-gray-700 mb-4">Free health screenings, vaccinations, and health education for the community. In partnership with local clinics and hospitals.</p>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="bg-soft-beige text-forest-green px-3 py-1 rounded-full text-sm">Health</span>
+                                    <span class="bg-soft-beige text-forest-green px-3 py-1 rounded-full text-sm">Free</span>
+                                    <span class="bg-soft-beige text-forest-green px-3 py-1 rounded-full text-sm">Family Friendly</span>
+                                </div>
+                                <div class="flex items-center text-gray-600">
+                                    <i class="fas fa-map-marker-alt mr-2"></i>
+                                    <span>HopeLight Community Center, Lilongwe</span>
+                                </div>
+                                <button class="mt-4 bg-forest-green text-white font-bold px-4 py-2 rounded-lg hover:bg-green-800 transition duration-300">Register to Attend</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Event 2 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden event-card stagger-item">
+                        <div class="md:flex">
+                            <div class="md:w-1/4 bg-forest-green text-white p-6 flex flex-col items-center justify-center">
+                                <p class="text-3xl font-bold">22</p>
+                                <p class="text-lg">OCT</p>
+                                <p class="mt-2">8:00 AM - 5:00 PM</p>
+                            </div>
+                            <div class="md:w-3/4 p-6">
+                                <h3 class="font-heading font-bold text-2xl text-forest-green mb-2">Women's Entrepreneurship Workshop</h3>
+                                <p class="text-gray-700 mb-4">A full-day training on business planning, financial management, and marketing for women entrepreneurs. Includes lunch and networking.</p>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="bg-soft-beige text-forest-green px-3 py-1 rounded-full text-sm">Women</span>
+                                    <span class="bg-soft-beige text-forest-green px-3 py-1 rounded-full text-sm">Business</span>
+                                    <span class="bg-soft-beige text-forest-green px-3 py-1 rounded-full text-sm">Training</span>
+                                </div>
+                                <div class="flex items-center text-gray-600">
+                                    <i class="fas fa-map-marker-alt mr-2"></i>
+                                    <span>HopeLight Training Center, Blantyre</span>
+                                </div>
+                                <button class="mt-4 bg-forest-green text-white font-bold px-4 py-2 rounded-lg hover:bg-green-800 transition duration-300">Register to Attend</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Event 3 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden event-card stagger-item">
+                        <div class="md:flex">
+                            <div class="md:w-1/4 bg-golden-yellow text-royal-blue p-6 flex flex-col items-center justify-center">
+                                <p class="text-3xl font-bold">28</p>
+                                <p class="text-lg">OCT</p>
+                                <p class="mt-2">7:00 PM - 9:00 PM</p>
+                            </div>
+                            <div class="md:w-3/4 p-6">
+                                <h3 class="font-heading font-bold text-2xl text-forest-green mb-2">Prayer Night for Our Mission</h3>
+                                <p class="text-gray-700 mb-4">An evening of prayer and worship dedicated to our mission work in Malawi. Join us as we seek God's guidance and blessing for our programs.</p>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="bg-soft-beige text-forest-green px-3 py-1 rounded-full text-sm">Prayer</span>
+                                    <span class="bg-soft-beige text-forest-green px-3 py-1 rounded-full text-sm">Worship</span>
+                                    <span class="bg-soft-beige text-forest-green px-3 py-1 rounded-full text-sm">Community</span>
+                                </div>
+                                <div class="flex items-center text-gray-600">
+                                    <i class="fas fa-map-marker-alt mr-2"></i>
+                                    <span>St. Mary's Church, Lilongwe</span>
+                                </div>
+                                <button class="mt-4 bg-forest-green text-white font-bold px-4 py-2 rounded-lg hover:bg-green-800 transition duration-300">Register to Attend</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Event 4 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden event-card stagger-item">
+                        <div class="md:flex">
+                            <div class="md:w-1/4 bg-royal-blue text-white p-6 flex flex-col items-center justify-center">
+                                <p class="text-3xl font-bold">5</p>
+                                <p class="text-lg">NOV</p>
+                                <p class="mt-2">10:00 AM - 12:00 PM</p>
+                            </div>
+                            <div class="md:w-3/4 p-6">
+                                <h3 class="font-heading font-bold text-2xl text-forest-green mb-2">Volunteer Orientation</h3>
+                                <p class="text-gray-700 mb-4">New volunteer orientation session. Learn about our programs, volunteer opportunities, and how you can make a difference in Malawi.</p>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="bg-soft-beige text-forest-green px-3 py-1 rounded-full text-sm">Volunteer</span>
+                                    <span class="bg-soft-beige text-forest-green px-3 py-1 rounded-full text-sm">Orientation</span>
+                                    <span class="bg-soft-beige text-forest-green px-3 py-1 rounded-full text-sm">Information</span>
+                                </div>
+                                <div class="flex items-center text-gray-600">
+                                    <i class="fas fa-map-marker-alt mr-2"></i>
+                                    <span>HopeLight Foundation Office, Lilongwe</span>
+                                </div>
+                                <button class="mt-4 bg-forest-green text-white font-bold px-4 py-2 rounded-lg hover:bg-green-800 transition duration-300">Register to Attend</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Church Partnerships -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="font-heading font-bold text-3xl text-royal-blue text-center mb-12 fade-in">Church Partnerships</h2>
+            
+            <div class="max-w-3xl mx-auto bg-soft-beige p-8 rounded-lg shadow-md stagger-item">
+                <h3 class="font-heading font-bold text-2xl text-forest-green mb-6">Partner With Your Church</h3>
+                <p class="text-gray-700 mb-6">We work closely with churches in Malawi and internationally to extend our reach and impact. There are several ways your church can partner with us:</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="flex items-start">
+                        <i class="fas fa-pray text-forest-green text-xl mt-1 mr-3"></i>
+                        <div>
+                            <h4 class="font-heading font-bold text-lg text-royal-blue mb-1">Prayer Support</h4>
+                            <p class="text-gray-700">Add our ministry to your church's prayer list</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-hand-holding-usd text-forest-green text-xl mt-1 mr-3"></i>
+                        <div>
+                            <h4 class="font-heading font-bold text-lg text-royal-blue mb-1">Mission Offerings</h4>
+                            <p class="text-gray-700">Designate a special offering for our work</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-hands-helping text-forest-green text-xl mt-1 mr-3"></i>
+                        <div>
+                            <h4 class="font-heading font-bold text-lg text-royal-blue mb-1">Mission Trips</h4>
+                            <p class="text-gray-700">Organize short-term mission teams to Malawi</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-tshirt text-forest-green text-xl mt-1 mr-3"></i>
+                        <div>
+                            <h4 class="font-heading font-bold text-lg text-royal-blue mb-1">Resource Drives</h4>
+                            <p class="text-gray-700">Collect supplies, clothing, or educational materials</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="bg-forest-green text-white font-bold px-6 py-3 rounded-lg hover:bg-green-800 transition duration-300">Learn More About Church Partnerships</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Annual Events -->
+    <section class="py-16 bg-soft-beige">
+        <div class="container mx-auto px-4">
+            <h2 class="font-heading font-bold text-3xl text-royal-blue text-center mb-12 fade-in">Annual Events</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center event-card stagger-item">
+                    <div class="w-16 h-16 bg-royal-blue rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-gift text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-forest-green mb-3">Christmas Hope Drive</h3>
+                    <p class="text-gray-700 mb-4">Annual gift and food distribution for 500+ children and families in need during the Christmas season.</p>
+                    <p class="text-forest-green font-medium">December 15, 2023</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md text-center event-card stagger-item">
+                    <div class="w-16 h-16 bg-forest-green rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-forest-green mb-3">Back to School Campaign</h3>
+                    <p class="text-gray-700 mb-4">Annual drive to provide school supplies, uniforms, and fees for vulnerable children starting the new school year.</p>
+                    <p class="text-forest-green font-medium">January 2024</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md text-center event-card stagger-item">
+                    <div class="w-16 h-16 bg-golden-yellow rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-female text-royal-blue text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-forest-green mb-3">Women's Conference</h3>
+                    <p class="text-gray-700 mb-4">Annual gathering for women featuring workshops, inspirational speakers, and networking opportunities.</p>
+                    <p class="text-forest-green font-medium">March 8, 2024</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Registration -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="font-heading font-bold text-3xl text-royal-blue text-center mb-12 fade-in">Register for Events</h2>
+            
+            <div class="max-w-2xl mx-auto bg-soft-beige p-8 rounded-lg shadow-md stagger-item">
+                <h3 class="font-heading font-bold text-2xl text-forest-green mb-6 text-center">Event Registration Form</h3>
+                
+                <form class="space-y-4">
+                    <div>
+                        <label for="event-name" class="block text-gray-700 mb-2">Select Event</label>
+                        <select id="event-name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-royal-blue focus:border-royal-blue">
+                            <option value="">Choose an event</option>
+                            <option value="health-fair">Community Health Fair - Oct 15</option>
+                            <option value="women-workshop">Women's Entrepreneurship Workshop - Oct 22</option>
+                            <option value="prayer-night">Prayer Night - Oct 28</option>
+                            <option value="volunteer-orientation">Volunteer Orientation - Nov 5</option>
+                        </select>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="first-name" class="block text-gray-700 mb-2">First Name</label>
+                            <input type="text" id="first-name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-royal-blue focus:border-royal-blue">
+                        </div>
+                        
+                        <div>
+                            <label for="last-name" class="block text-gray-700 mb-2">Last Name</label>
+                            <input type="text" id="last-name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-royal-blue focus:border-royal-blue">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="email" class="block text-gray-700 mb-2">Email Address</label>
+                        <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-royal-blue focus:border-royal-blue">
+                    </div>
+                    
+                    <div>
+                        <label for="phone" class="block text-gray-700 mb-2">Phone Number</label>
+                        <input type="tel" id="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-royal-blue focus:border-royal-blue">
+                    </div>
+                    
+                    <div>
+                        <label for="organization" class="block text-gray-700 mb-2">Organization/Church (Optional)</label>
+                        <input type="text" id="organization" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-royal-blue focus:border-royal-blue">
+                    </div>
+                    
+                    <div>
+                        <label for="attendees" class="block text-gray-700 mb-2">Number of Attendees</label>
+                        <input type="number" id="attendees" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-royal-blue focus:border-royal-blue" min="1" value="1">
+                    </div>
+                    
+                    <div>
+                        <label for="questions" class="block text-gray-700 mb-2">Questions or Special Requirements</label>
+                        <textarea id="questions" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-royal-blue focus:border-royal-blue"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-forest-green text-white font-bold py-3 rounded-lg hover:bg-green-800 transition duration-300">Register for Event</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 bg-gradient-to-r from-royal-blue to-forest-green text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="font-heading font-bold text-3xl mb-4 fade-in">Can't Attend Our Events?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto fade-in">There are still many ways you can support our mission and make a difference.</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4 stagger-item">
+                <a href="donate.html" class="bg-golden-yellow text-royal-blue font-bold px-6 py-3 rounded-lg hover:bg-yellow-500 transition duration-300">Make a Donation</a>
+                <a href="get-involved.html" class="bg-white text-forest-green font-bold px-6 py-3 rounded-lg hover:bg-gray-100 transition duration-300">Volunteer</a>
+                <a href="faith-corner.html" class="bg-soft-beige text-royal-blue font-bold px-6 py-3 rounded-lg hover:bg-beige-200 transition duration-300">Pray With Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-royal-blue text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                            <i class="fas fa-hands-helping text-royal-blue"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl">HopeLight Foundation</h3>
+                            <p class="text-xs text-golden-yellow">Malawi</p>
+                        </div>
+                    </div>
+                    <p class="text-sm">Bringing hope and light to communities across Malawi through faith in action.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-golden-yellow transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-golden-yellow transition">About Us</a></li>
+                        <li><a href="programs.html" class="hover:text-golden-yellow transition">Our Programs</a></li>
+                        <li><a href="get-involved.html" class="hover:text-golden-yellow transition">Get Involved</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Connect</h4>
+                    <ul class="space-y-2">
+                        <li><a href="stories.html" class="hover:text-golden-yellow transition">Stories of Hope</a></li>
+                        <li><a href="events.html" class="hover:text-golden-yellow transition">Events</a></li>
+                        <li><a href="faith-corner.html" class="hover:text-golden-yellow transition">Faith Corner</a></li>
+                        <li><a href="contact.html" class="hover:text-golden-yellow transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact Info</h4>
+                    <div class="space-y-2">
+                        <p class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-golden-yellow"></i>
+                            Lilongwe, Malawi
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-phone mr-2 text-golden-yellow"></i>
+                            +265 123 4567
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-golden-yellow"></i>
+                            info@hopelightmw.org
+                        </p>
+                    </div>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-royal-blue hover:bg-golden-yellow transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-royal-blue hover:bg-golden-yellow transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-royal-blue hover:bg-golden-yellow transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-400 mt-8 pt-8 text-sm text-center">
+                <p>&copy; <span id="current-year">2025</span> HopeLight Foundation Malawi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Animation observer
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all fade-in and stagger items
+            document.querySelectorAll('.fade-in, .stagger-item').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Check initial elements in view
+            const checkInitialElements = () => {
+                document.querySelectorAll('.fade-in, .stagger-item').forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 100) {
+                        el.classList.add('visible');
+                    }
+                });
+            };
+
+            // Run after a short delay to ensure DOM is ready
+            setTimeout(checkInitialElements, 100);
+        });
+
+        // Add active class to current page in navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
